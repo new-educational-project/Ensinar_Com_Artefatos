@@ -1,5 +1,11 @@
 'use strict';
 const $=id=>document.getElementById(id);
+// Capas verticais somente em navegadores identificados como Android.
+const isAndroid = /Android/i.test(navigator.userAgent || '') || /^Android$/i.test(navigator.userAgentData?.platform || '');
+const androidCovers = {"bingo": "android-bingo.png", "gems": "android-gems.png", "biblioteca": "android-biblioteca.png", "memoria": "android-memoria.png", "leo": "android-leo.png", "circuito": "android-circuito.png"};
+document.documentElement.classList.toggle('android-mode',isAndroid);
+function coverSource(name){return window.EDUARTE_PREVIEW_IMAGES?.[name] || safeCover(name)}
+
 function safeURL(v){if(!v)return '';try{let u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function safeCover(v){if(!v)return '';if(safeURL(v))return safeURL(v);if(/^[^/\\?#:]+\.(png|jpe?g|webp|avif|svg|gif)$/i.test(v))return './'+encodeURIComponent(v);return ''}
 function normalize(a){if(!Array.isArray(a)||a.length>300)throw Error('O catálogo deve ser uma lista de até 300 artefatos.');let ids=new Set();return a.map((p,i)=>{if(!p||typeof p!=='object'||typeof p.title!=='string'||!p.title.trim())throw Error('Título inválido no item '+(i+1));let id=String(p.id||'artefato-'+i).slice(0,100);if(ids.has(id))throw Error('Identificador duplicado: '+id);ids.add(id);return {id,title:p.title.trim().slice(0,100),category:String(p.category||'Outros').trim().slice(0,70)||'Outros',short:String(p.short||'').slice(0,180),description:String(p.description||'').slice(0,8000),tags:Array.isArray(p.tags)?p.tags.map(String).slice(0,30):[],url:safeURL(p.url),repo:safeURL(p.repo),cover:typeof p.cover==='string'&&safeCover(p.cover)?p.cover:'',featured:p.featured===true}})}
@@ -10,12 +16,19 @@ for (const p of projects) { if (Object.prototype.hasOwnProperty.call(revisedDesc
 const featured=()=>projects.filter(p=>p.featured), get=id=>projects.find(p=>p.id===id), text=(id,v)=>$(id).textContent=v, pad=n=>String(n).padStart(2,'0');
 function el(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function btn(cls,txt,fn){let b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b}
-function showImage(img,p){let src=safeCover(p.cover);img.alt='Capa de '+p.title;img.hidden=!src;if(src)img.src=src;else img.removeAttribute('src');return !!src}
-function cardImage(p){let w=el('div','coverWrap'),fallback=el('div','placeholder',p.title),img=el('img','artifactCover');img.loading='lazy';img.decoding='async';fallback.hidden=showImage(img,p);img.addEventListener('error',()=>{img.hidden=true;fallback.hidden=false});w.append(img,fallback);return w}
+function showImage(img,p,onMissing=()=>{}){
+  const landscape=coverSource(p.cover);
+  const portrait=isAndroid && Object.prototype.hasOwnProperty.call(androidCovers,p.id) ? coverSource(androidCovers[p.id]) : '';
+  const mark=vertical=>{img.classList.toggle('portraitCover',vertical);const wrapper=img.parentElement;if(wrapper?.matches('.coverWrap,.featureImage'))wrapper.classList.toggle('portraitCover',vertical)};
+  img.alt='Capa de '+p.title;
+  function apply(src,vertical){mark(vertical);img.hidden=!src;if(src)img.src=src;else{img.removeAttribute('src');onMissing()}}
+  img.onerror=()=>{if(img.classList.contains('portraitCover')&&landscape){apply(landscape,false)}else{img.onerror=null;img.hidden=true;mark(false);onMissing()}};
+  apply(portrait||landscape,!!portrait);
+  return !!(portrait||landscape);
+}
+function cardImage(p){let w=el('div','coverWrap'),fallback=el('div','placeholder',p.title),img=el('img','artifactCover');img.loading='lazy';img.decoding='async';w.append(img,fallback);fallback.hidden=showImage(img,p,()=>{fallback.hidden=false});return w}
 function renderFeature(){let list=featured();$('feature').hidden=!list.length;$('featureDetails').hidden=!list.length;if(!list.length)return;featureIndex=(featureIndex%list.length+list.length)%list.length;let p=list[featureIndex];showImage($('featureImage'),p);$('featureImageButton').style.backgroundImage='none';if(!safeCover(p.cover))$('featureImageButton').setAttribute('aria-label',p.title+' — detalhes');text('featureNumber',pad(featureIndex+1)+' / '+pad(list.length));text('featureCategory',p.category);text('featureTitle',p.title);$('featureDots').replaceChildren(...list.map((p,i)=>{let b=btn(i===featureIndex?'active':'',undefined,()=>{featureIndex=i;renderFeature()});b.setAttribute('aria-label','Destacar '+p.title);b.setAttribute('aria-pressed',String(i===featureIndex));return b}));$('prevFeature').disabled=list.length<2;$('nextFeature').disabled=list.length<2}
-$('featureImage').addEventListener('error',()=>{$('featureImage').hidden=true});
 function renderCatalog(){let list=featured();let cats=['Todos',...new Set(list.map(p=>p.category))];if(!cats.includes(category))category='Todos';$('filters').replaceChildren(...cats.map(c=>{let b=btn(category===c?'active':'',c,()=>{category=c;renderCatalog()});b.setAttribute('aria-pressed',String(category===c));return b}));let results=list.filter(p=>category==='Todos'||category===p.category);$('cards').replaceChildren(...results.map(p=>{let a=el('article','artifact'),body=el('div','artifactBody'),foot=el('div','artifactFoot');foot.append(btn('go','Conhecer →',()=>details(p.id)));body.append(el('h3','',p.title),foot);a.append(cardImage(p),body);return a}));text('resultCount',results.length+' '+(results.length===1?'artefato':'artefatos'));$('empty').hidden=!!results.length;text('statCount',pad(list.length));}
 function renderAll(){renderFeature();renderCatalog()}
 function details(id){let p=get(id);if(!p)return;showImage($('detailImage'),p);text('detailCategory',p.category.toUpperCase());text('detailTitle',p.title);text('detailDescription',p.description||p.short);$('detailTags').replaceChildren(...p.tags.map(t=>el('span','',t)));text('detailStatus',p.url?'Endereço de acesso cadastrado. O recurso será aberto em uma nova aba.':'Este artefato ainda não tem endereço de execução cadastrado.');$('launch').hidden=!p.url;if(p.url)$('launch').href=p.url;else $('launch').removeAttribute('href');$('repoLink').hidden=!p.repo;if(p.repo)$('repoLink').href=p.repo;else $('repoLink').removeAttribute('href');if(!$('detailDialog').open)$('detailDialog').showModal()}
-$('detailImage').addEventListener('error',()=>{$('detailImage').hidden=true});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());for(let d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});$('resetFilters').onclick=()=>{category='Todos';renderCatalog()};$('prevFeature').onclick=()=>{featureIndex--;renderFeature()};$('nextFeature').onclick=()=>{featureIndex++;renderFeature()};$('featureDetails').onclick=$('featureImageButton').onclick=()=>{let p=featured()[featureIndex];if(p)details(p.id)};renderAll();

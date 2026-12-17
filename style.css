@@ -16,3 +16,10 @@
 .artifact h3{margin:0;line-height:1.3}
 .artifactFoot{margin-top:auto;padding-top:10px;justify-content:flex-end}
 @media(max-width:760px){.artifactBody{padding:12px;gap:10px}}
+
+/* V2.6 — seleção Android sem recorte ou deformação das capas. */
+.android-mode .coverWrap.portraitCover,.android-mode .featureImage.portraitCover,.android-mode .detailImage.portraitCover{aspect-ratio:9/16}
+.android-mode .featureImage.portraitCover{width:min(100%,360px);margin-inline:auto}
+.android-mode .detailImage.portraitCover{width:min(100%,330px);height:auto;margin-inline:auto}
+.android-mode .coverWrap.portraitCover .artifactCover{width:100%;height:100%;object-fit:contain}
+@media(max-width:460px){.android-mode .cards{grid-template-columns:1fr}.android-mode .coverWrap.portraitCover{width:100%;max-width:420px;align-self:center}}
