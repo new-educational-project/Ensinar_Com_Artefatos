@@ -68,7 +68,7 @@ window.EDUVERSE_CATALOG = [
     "title": "Robô Léo",
     "category": "Jornadas gamificadas",
     "short": "Cada missão, uma nova conquista.",
-    "description": "Jornada gamificada de aprendizagem que articula missões, desafios e evolução. A proposta aproxima a investigação, o pensamento computacional e a participação ativa do estudante.\nOs temas do jogo circulam entre: higiene, higiene do sono, rendimento escolar, sustentabilidade e diversidade cultural. Baseado na ideia original da implementação no GE pela prof Vanderleia, e aprimorado pelo prof Diovani, na intervenção pedagógica da pós graduação em Metodologias Ativas, Tecnologias Educacionais e BNCC.",
+    "description": "Jornada gamificada de aprendizagem que articula missões, desafios e evolução. A proposta aproxima a investigação, o pensamento computacional e a participação ativa do estudante.\n\nOs temas do jogo circulam entre: higiene, higiene do sono, rendimento escolar, sustentabilidade e diversidade cultural. Baseado na ideia original da implementação no GE pela Profª Valéria, e aprimorado pelo Profº Diovani, na intervenção pedagógica da pós-graduação em Metodologias Ativas, Tecnologias Educacionais e BNCC.",
     "tags": [
       "Missões",
       "Progressão",

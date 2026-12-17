@@ -16,3 +16,6 @@ O ZIP de atualização não inclui catalogo.js para preservar seus links cadastr
 
 V2.6 — CAPAS ANDROID
 As seis capas verticais originais foram adicionadas à raiz como android-bingo.png, android-gems.png, android-biblioteca.png, android-memoria.png, android-leo.png e android-circuito.png. O navegador seleciona automaticamente a capa vertical se identificar Android pelo user agent ou pelo campo platform de User-Agent Client Hints. Outros dispositivos continuam com a capa 16:9. Se um navegador Android ocultar completamente essa identificação, ou a imagem vertical não carregar, é usada a capa horizontal. A seleção se aplica aos destaques, catálogo e ficha Conhecer. Não há recorte. O ZIP de atualização inclui os novos PNG e os três arquivos da interface; não substitui catalogo.js nem as capas horizontais.
+
+V2.6 — CORREÇÃO DO ROBÔ LÉO
+Crédito corrigido para Profª Valéria. Caso já tenha URLs cadastradas, substitua apenas app.js pelo arquivo do ZIP de correção; ele aplica o texto atualizado sem alterar catalogo.js.
