@@ -1,0 +1,15 @@
+EDUARTE — Educação com Artefatos | V2.5
+
+PUBLICAÇÃO
+Extraia os arquivos na raiz do repositório GitHub Pages. Preserve os nomes originais das capas. Se já publicou a V2.3, basta substituir os arquivos do ZIP de atualização.
+
+CONFIGURAÇÃO DOS LINKS
+O portal não possui mais busca, favoritos ou painel administrativo. Para cadastrar o endereço de execução, edite catalogo.js no GitHub: encontre o item pelo título e preencha o campo "url" com o link HTTP/HTTPS real. Salve o commit. Os seis artefatos principais estão inicialmente sem endereço confirmado. Os demais registros permanecem no código com featured:false e não aparecem na página pública. Para publicar um novo artefato, inclua a capa na raiz e configure cover, url e featured:true.
+O catálogo publicado é a fonte única de dados; alterações locais de versões antigas não são lidas. Se houver links salvos localmente na versão anterior, exporte o catálogo dessa versão antes de substituir os arquivos e transfira os links para catalogo.js.
+
+ARQUIVOS
+index.html, style.css, app.js, catalogo.js, favicon.svg e seis capas PNG originais.
+
+V2.5: cartões exibem exclusivamente capa, título e Conhecer. O botão abre a ficha pedagógica com a descrição integral justificada, mesmo quando existe URL cadastrada. O acesso ao artefato ocorre pelo botão Acessar artefato na ficha. O Circuito mantém sua descrição anterior. Palavra Secreta continua fora do catálogo público. Se você já cadastrou URLs no GitHub, preserve os campos url e repo do seu catalogo.js ao transferir as novas descrições.
+
+O ZIP de atualização não inclui catalogo.js para preservar seus links cadastrados. O app.js aplica as seis novas descrições por identificador. Em futuras revisões de texto, atualize revisedDescriptions em app.js ou remova esse bloco depois de atualizar catalogo.js.
