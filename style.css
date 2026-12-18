@@ -17,7 +17,7 @@
 .artifactFoot{margin-top:auto;padding-top:10px;justify-content:flex-end}
 @media(max-width:760px){.artifactBody{padding:12px;gap:10px}}
 
-/* V2.6 — seleção Android sem recorte ou deformação das capas. */
+/* V2.7 — seleção Android sem recorte ou deformação das capas. */
 .android-mode .coverWrap.portraitCover,.android-mode .featureImage.portraitCover,.android-mode .detailImage.portraitCover{aspect-ratio:9/16}
 .android-mode .featureImage.portraitCover{width:min(100%,360px);margin-inline:auto}
 .android-mode .detailImage.portraitCover{width:min(100%,330px);height:auto;margin-inline:auto}

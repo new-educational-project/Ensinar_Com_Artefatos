@@ -1,21 +1,29 @@
-EDUARTE — Educação com Artefatos | V2.6
+EDUARTE — Educação com Artefatos | V2.7
+Atualização das doze capas premium (PNG na raiz)
 
 PUBLICAÇÃO
-Extraia os arquivos na raiz do repositório GitHub Pages. Preserve os nomes originais das capas. Se já publicou a V2.5, basta substituir os arquivos do ZIP de atualização.
+Se o portal já está publicado, use EDUARTE_V2.7_Atualizacao_Web.zip: extraia e substitua index.html, app.js e style.css na raiz. Esse pacote não substitui catalogo.js, portanto preserva URLs/repositórios e demais configurações já cadastrados. Coloque as 12 novas capas PNG na mesma raiz. Os nomes precisam ser idênticos aos listados abaixo, inclusive acentos, letras maiúsculas e minúsculas, espaços, sublinhados, vírgulas e extensão .png.
 
-CONFIGURAÇÃO DOS LINKS
-O portal não possui mais busca, favoritos ou painel administrativo. Para cadastrar o endereço de execução, edite catalogo.js no GitHub: encontre o item pelo título e preencha o campo "url" com o link HTTP/HTTPS real. Salve o commit. Os seis artefatos principais estão inicialmente sem endereço confirmado. Os demais registros permanecem no código com featured:false e não aparecem na página pública. Para publicar um novo artefato, inclua a capa na raiz e configure cover, url e featured:true.
-O catálogo publicado é a fonte única de dados; alterações locais de versões antigas não são lidas. Se houver links salvos localmente na versão anterior, exporte o catálogo dessa versão antes de substituir os arquivos e transfira os links para catalogo.js.
+Para instalação do zero, use EDUARTE_V2.7_Codigos_Completos.zip, extraia index.html, app.js, style.css, catalogo.js e favicon.svg para a raiz; coloque também as imagens. Os links dos artefatos devem ser definidos no campo url dos respectivos itens de catalogo.js, e o campo repo pode ser preenchido com o repositório correspondente. As seis capas e nomes novos foram configurados em app.js e no catálogo padrão; o app.js prioriza esses nomes para os seis IDs existentes, evitando que um catálogo antigo tenha de ser substituído.
 
-ARQUIVOS
-index.html, style.css, app.js, catalogo.js, favicon.svg e seis capas PNG originais.
+CAPAS HORIZONTAIS — DESKTOP E DISPOSITIVOS NÃO ANDROID
+Bingo Inteligente_ Método POE.png
+Estúdio de criação Gems com IA.png
+Cartão Editar na biblioteca digital.png
+Jogo da memória com grade simétrica.png
+Robô Léo_ Jornada Gamificada de Aprendizagem.png
+Circuito do conhecimento_ perguntar, desafiar, responder.png
 
-V2.5: cartões exibem exclusivamente capa, título e Conhecer. O botão abre a ficha pedagógica com a descrição integral justificada, mesmo quando existe URL cadastrada. O acesso ao artefato ocorre pelo botão Acessar artefato na ficha. O Circuito mantém sua descrição anterior. Palavra Secreta continua fora do catálogo público. Se você já cadastrou URLs no GitHub, preserve os campos url e repo do seu catalogo.js ao transferir as novas descrições.
+CAPAS VERTICAIS — ANDROID
+Bingo inteligente_ método POE-1.png
+Eduarte_ estúdio de criação GEMS-3.png
+Biblioteca digital EDUARTE-2.png
+Jogo da Memória EDUARTE-5.png
+Robô Léo_ Missões de Aprendizagem-6.png
+Circuito do conhecimento_ perguntar, desafiar, responder-4.png
 
-O ZIP de atualização não inclui catalogo.js para preservar seus links cadastrados. O app.js aplica as seis novas descrições por identificador. Em futuras revisões de texto, atualize revisedDescriptions em app.js ou remova esse bloco depois de atualizar catalogo.js.
+COMPORTAMENTO
+As capas verticais são utilizadas apenas quando o navegador identifica Android. Em outros dispositivos, inclusive iPhone/iPad, as capas horizontais são usadas mesmo em telas pequenas. Se uma capa Android estiver ausente, o portal usa a capa horizontal correspondente. O modo se aplica a destaques, cartões do catálogo e ficha Conhecer, mantendo as proporções sem recorte. Os títulos, descrições e recursos da V2.6 são preservados, inclusive o crédito à Profª Valéria na ficha do Robô Léo. A versão visual foi identificada como V2.7 para distinguir a atualização das capas e evitar cache do código anterior.
 
-V2.6 — CAPAS ANDROID
-As seis capas verticais originais foram adicionadas à raiz como android-bingo.png, android-gems.png, android-biblioteca.png, android-memoria.png, android-leo.png e android-circuito.png. O navegador seleciona automaticamente a capa vertical se identificar Android pelo user agent ou pelo campo platform de User-Agent Client Hints. Outros dispositivos continuam com a capa 16:9. Se um navegador Android ocultar completamente essa identificação, ou a imagem vertical não carregar, é usada a capa horizontal. A seleção se aplica aos destaques, catálogo e ficha Conhecer. Não há recorte. O ZIP de atualização inclui os novos PNG e os três arquivos da interface; não substitui catalogo.js nem as capas horizontais.
-
-V2.6 — CORREÇÃO DO ROBÔ LÉO
-Crédito corrigido para Profª Valéria. Caso já tenha URLs cadastradas, substitua apenas app.js pelo arquivo do ZIP de correção; ele aplica o texto atualizado sem alterar catalogo.js.
+IMPORTANTE
+Os pacotes contêm apenas os códigos, não os PNG. Utilize os arquivos de imagem que você já possui. Os caminhos relativos são codificados automaticamente para que espaços, acentos e pontuação funcionem no GitHub Pages. Não altere seus nomes. Se houver imagens com erros de carregamento, confira especialmente diferenças de capitalização e extensão.

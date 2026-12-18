@@ -26,7 +26,7 @@ window.EDUVERSE_CATALOG = [
       "Autoria",
       "Personalização"
     ],
-    "cover": "Estúdio GEMS_ Criar e Transformar Aprendizagens.png",
+    "cover": "Estúdio de criação Gems com IA.png",
     "url": "",
     "repo": "",
     "featured": true
@@ -42,7 +42,7 @@ window.EDUVERSE_CATALOG = [
       "Edições autorais",
       "Leitura digital"
     ],
-    "cover": "Biblioteca Digital_ Explore e Crie Conexões.png",
+    "cover": "Cartão Editar na biblioteca digital.png",
     "url": "",
     "repo": "",
     "featured": true
@@ -58,7 +58,7 @@ window.EDUVERSE_CATALOG = [
       "Atenção",
       "Memorização"
     ],
-    "cover": "Jogo da Memória Educacional(1).png",
+    "cover": "Jogo da memória com grade simétrica.png",
     "url": "",
     "repo": "",
     "featured": true
@@ -90,7 +90,7 @@ window.EDUVERSE_CATALOG = [
       "Desafios",
       "Progressão pedagógica"
     ],
-    "cover": "Circuito do Conhecimento Neon(1).png",
+    "cover": "Circuito do conhecimento_ perguntar, desafiar, responder.png",
     "url": "",
     "repo": "",
     "featured": true
